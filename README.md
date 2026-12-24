@@ -2,7 +2,9 @@
 
 A Grade 8 cybersecurity classroom lab. Students practise ethical choices, scam spotting, password habits, simple historical codes, link checking, privacy, safer device habits, and a short junior-analyst case.
 
-This lab teaches defence and careful judgement. It does not include break-in exercises, attack tools, or practice against real accounts, school networks, or other people.
+The **Red Team Range** adds a dummy training site, Harbour Bites. Students review that pretend shop site for planted weaknesses — plain-http sign-in, a password left in plain sight, an out-of-date page, an open staff page, and a form that asks for too much — then write a short report for the shop owner.
+
+Both parts teach careful judgement. They do not include attack tools, and the range is never for real accounts, school networks, other people, or any website a teacher did not provide.
 
 ## Open the lab
 
@@ -12,9 +14,9 @@ From this folder:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open `http://127.0.0.1:8000`.
+Then open `http://127.0.0.1:8000`. The Red Team Range is at `http://127.0.0.1:8000/range/`.
 
-Progress is saved only in the browser on that device.
+You can also open `index.html` directly in a browser. Progress is saved only in the browser on that device.
 
 ## Range rules for students
 

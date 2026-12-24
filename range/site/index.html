@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harbour Bites · Dummy training site</title>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <!-- TODO for staff: remove before launch. Temp admin sign-in is admin / snack123 -->
+    <header class="site-header">
+      <div>
+        <p class="shop-kicker">Dummy training site</p>
+        <h1>Harbour Bites</h1>
+      </div>
+      <nav aria-label="Shop">
+        <a href="index.html">Home</a>
+        <a href="login.html">Sign in</a>
+        <a href="admin.html">Staff</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="shop-hero">
+        <h2>Warm snacks after school.</h2>
+        <p>
+          Harbour Bites is a make-believe snack shop for a Grade 8 security lesson. Nothing here
+          is real, and no order is sent anywhere.
+        </p>
+        <a class="order-link" href="#order">Start a pretend order</a>
+      </section>
+
+      <section class="news">
+        <h3>Shop news</h3>
+        <article>
+          <h4>Our menu page is back</h4>
+          <p>
+            The menu page runs on an old shop system from 2019. We have not updated it yet, but
+            it still shows the snack list.
+          </p>
+        </article>
+      </section>
+
+      <section class="order" id="order">
+        <h3>Pretend order form</h3>
+        <p>We ask for everything, just in case. Fill in whatever you like.</p>
+        <form>
+          <label>
+            Full name
+            <input type="text" name="name" />
+          </label>
+          <label>
+            Home address
+            <input type="text" name="address" />
+          </label>
+          <label>
+            Date of birth
+            <input type="text" name="dob" />
+          </label>
+          <label>
+            Parent’s bank card number
+            <input type="text" name="card" />
+          </label>
+          <label>
+            Favourite snack
+            <input type="text" name="snack" />
+          </label>
+          <button type="button">Place pretend order</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Harbour Bites · dummy site for a classroom range · shop system v1.3, updates pending</p>
+    </footer>
+  </body>
+</html>

@@ -233,6 +233,51 @@ main,
   font-weight: 700;
 }
 
+.link-button {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.clue-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.clue-grid h4 {
+  margin: 0 0 6px;
+}
+
+.finding-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.finding {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: white;
+  cursor: pointer;
+}
+
+.finding input {
+  margin-top: 4px;
+}
+
+.finding span {
+  display: grid;
+  gap: 2px;
+}
+
+.finding small {
+  color: var(--muted);
+}
+
 .rules-card,
 .grownups,
 .mission-panel,
