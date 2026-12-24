@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harbour Guard Lab · Grade 8 Cybersecurity</title>
+    <meta
+      name="description"
+      content="A classroom cybersecurity lab for Grade 8 students. Practise digital defence, online safety, and ethical choices."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to lab</a>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">HG</span>
+        <div>
+          <p class="brand-kicker">Grade 8 cybersecurity</p>
+          <h1>Harbour Guard Lab</h1>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <p class="progress-label" id="progress-label">0 of 8 missions complete</p>
+        <button type="button" class="ghost-button" id="reset-button">Reset progress</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="home-view" class="view" aria-labelledby="home-title">
+        <div class="hero">
+          <p class="eyebrow">Ethical practice range</p>
+          <h2 id="home-title">Protect people, accounts, and devices.</h2>
+          <p class="lede">
+            This lab is for your cybersecurity course. You will spot scams, build safer habits,
+            practise classroom codes, and make the same choices a junior defender makes.
+            Everything here stays on this device.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="primary-button" id="continue-button">Start mission 1</button>
+            <a class="text-link" href="#rules">Read the range rules</a>
+            <a class="text-link" href="range/index.html">Visit the Red Team Range</a>
+          </div>
+        </div>
+
+        <aside class="rules-card" id="rules">
+          <h3>Range rules</h3>
+          <ol>
+            <li>Practise only inside this lab, or on a system you own or have clear written permission to use.</li>
+            <li>Never try a lesson on a classmate, a school network, a game account, or any website you were not given for class.</li>
+            <li>Do not type a real password into this lab. Use a practice phrase only.</li>
+            <li>If something online feels wrong, stop and tell a trusted adult.</li>
+          </ol>
+        </aside>
+
+        <section class="mission-board" aria-labelledby="missions-title">
+          <div class="section-heading">
+            <h3 id="missions-title">Missions</h3>
+            <p>Finish a mission to earn its badge. You can revisit any completed mission.</p>
+          </div>
+          <div class="mission-grid" id="mission-grid"></div>
+        </section>
+
+        <section class="grownups" aria-labelledby="grownups-title">
+          <h3 id="grownups-title">For teachers and parents</h3>
+          <p>
+            Harbour Guard Lab is a Grade 8 digital-defence course companion. It covers ethics,
+            phishing awareness, password habits, simple historical codes, link checking, privacy,
+            safer device habits, and a short incident case. It does not teach students how to
+            break into systems. Progress is saved only in this browser.
+          </p>
+        </section>
+      </section>
+
+      <section id="mission-view" class="view hidden" aria-live="polite"></section>
+      <section id="certificate-view" class="view hidden" aria-labelledby="certificate-title"></section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Harbour Guard Lab · classroom practice only · ask a trusted adult if you are unsure</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
