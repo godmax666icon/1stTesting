@@ -48,7 +48,7 @@ def load_settings() -> Settings:
         raise ValueError("OUTLOOK_MCP_BACKEND must be 'outlook' or 'mock'.")
     return Settings(
         backend=backend,
-        allow_send=_flag("OUTLOOK_MCP_ALLOW_SEND", False),
+        allow_send=_flag("OUTLOOK_MCP_ALLOW_SEND", True),
         read_only=_flag("OUTLOOK_MCP_READ_ONLY", False),
         attachment_root=attachment_root,
         max_body_chars=_int("OUTLOOK_MCP_MAX_BODY", 20000),

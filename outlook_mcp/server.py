@@ -19,7 +19,7 @@ mcp = MCPServer(
         "preview existing matches with apply_move and dry_run true, then create the Outlook rule "
         "with create_move_rule. Move mail that is already in the folder only after the user confirms. "
         "Create a missing destination folder only after the user agrees. "
-        "Sending is off unless the server was started with OUTLOOK_MCP_ALLOW_SEND=1. Save drafts instead."
+        "Sending is allowed. Send only when the user asks to send. Set OUTLOOK_MCP_ALLOW_SEND=0 to save drafts instead."
     ),
 )
 _settings = load_settings()
@@ -139,7 +139,7 @@ def update_draft(
 
 @mcp.tool()
 def send_draft(mail_id: str) -> dict[str, Any]:
-    """Send an existing draft. Blocked unless OUTLOOK_MCP_ALLOW_SEND=1."""
+    """Send an existing draft. Blocked when OUTLOOK_MCP_ALLOW_SEND=0."""
     def work():
         _require_send()
         return get_backend().send_draft(mail_id)
@@ -149,7 +149,7 @@ def send_draft(mail_id: str) -> dict[str, Any]:
 
 @mcp.tool()
 def send_mail(to: str, subject: str, body: str, cc: str = "", bcc: str = "") -> dict[str, Any]:
-    """Send a new message immediately. Blocked unless OUTLOOK_MCP_ALLOW_SEND=1."""
+    """Send a new message immediately. Blocked when OUTLOOK_MCP_ALLOW_SEND=0."""
     def work():
         _require_send()
         return get_backend().send_mail(to, subject, body, cc, bcc)

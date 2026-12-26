@@ -11,7 +11,7 @@ The server must run on the Windows machine where Outlook Classic is installed an
 - Apply a move: preview or move mail that is already in a folder
 - Calendar, contacts, and tasks. `list_events` defaults to today through the next 30 days. Pass `start` and `end` to choose another range.
 
-Sending is off by default. Replies and new messages are saved as drafts until you set `OUTLOOK_MCP_ALLOW_SEND=1`.
+Sending is on by default. Set `OUTLOOK_MCP_ALLOW_SEND=0` if the agent should save drafts instead of sending.
 
 A move rule needs at least one condition: sender address, subject text, or body text. That keeps a rule from moving every message by accident.
 
@@ -34,7 +34,7 @@ python -m pip install -e .
       "command": "python",
       "args": ["-m", "outlook_mcp"],
       "env": {
-        "OUTLOOK_MCP_ALLOW_SEND": "0"
+        "OUTLOOK_MCP_ALLOW_SEND": "1"
       }
     }
   }
@@ -49,7 +49,7 @@ Keep the server local. Do not publish it on the network.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `OUTLOOK_MCP_ALLOW_SEND` | `0` | Set to `1` to allow send, reply-and-send, and forward-and-send |
+| `OUTLOOK_MCP_ALLOW_SEND` | `1` | Set to `0` to block send, reply-and-send, and forward-and-send |
 | `OUTLOOK_MCP_READ_ONLY` | `0` | Set to `1` to block every mailbox change |
 | `OUTLOOK_MCP_ATTACHMENT_ROOT` | `%USERPROFILE%\outlook-mcp-files` | Folder used when saving or attaching files |
 | `OUTLOOK_MCP_MAX_BODY` | `20000` | Maximum body characters returned by `get_mail` |

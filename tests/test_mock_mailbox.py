@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from outlook_mcp.config import Settings
+from outlook_mcp.config import Settings, load_settings
 from outlook_mcp.errors import OutlookMcpError
 from outlook_mcp.mock_backend import MockBackend
 from outlook_mcp.paths import resolve_under_root
@@ -19,6 +19,13 @@ def make_backend(tmp_path: Path, allow_send: bool = False) -> MockBackend:
         com_timeout_seconds=30,
     )
     return MockBackend(settings)
+
+
+def test_send_is_allowed_unless_explicitly_disabled(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("OUTLOOK_MCP_ALLOW_SEND", raising=False)
+    assert load_settings().allow_send is True
+    monkeypatch.setenv("OUTLOOK_MCP_ALLOW_SEND", "0")
+    assert load_settings().allow_send is False
 
 
 def test_search_and_read_seed_mail(tmp_path: Path) -> None:
