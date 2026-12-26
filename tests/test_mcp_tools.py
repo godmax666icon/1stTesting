@@ -19,6 +19,17 @@ def test_mcp_lists_mail_and_blocks_send() -> None:
             assert "create_contact" in names
             assert "create_task" in names
 
+            prompts = await client.list_prompts()
+            prompt_names = {prompt.name for prompt in prompts.prompts}
+            assert "teach_move_rule" in prompt_names
+            taught = await client.get_prompt(
+                "teach_move_rule",
+                {"instruction": "Rule A: move mail from accounts@example.com to Inbox/Accounts"},
+            )
+            text = taught.messages[0].content.text
+            assert "accounts@example.com" in text
+            assert "dry_run true" in text
+
             listed = await client.call_tool("list_mails", {"folder": "inbox", "limit": 10})
             assert listed.is_error is False
             assert listed.structured_content["ok"] is True

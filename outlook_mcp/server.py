@@ -10,7 +10,18 @@ from outlook_mcp.backend import create_backend
 from outlook_mcp.config import load_settings
 from outlook_mcp.errors import OutlookMcpError
 
-mcp = MCPServer("outlook-classic")
+mcp = MCPServer(
+    "outlook-classic",
+    instructions=(
+        "This server operates Outlook Classic on the local Windows PC. "
+        "Move rules are taught by the user; do not invent Rule A or Rule B. "
+        "When the user teaches a move rule, restate the name, conditions, and destination folder, "
+        "preview existing matches with apply_move and dry_run true, then create the Outlook rule "
+        "with create_move_rule. Move mail that is already in the folder only after the user confirms. "
+        "Create a missing destination folder only after the user agrees. "
+        "Sending is off unless the server was started with OUTLOOK_MCP_ALLOW_SEND=1. Save drafts instead."
+    ),
+)
 _settings = load_settings()
 _backend = None
 
@@ -477,6 +488,22 @@ def delete_task(task_id: str) -> dict[str, Any]:
         return get_backend().delete_task(task_id)
 
     return _run(work)
+
+
+@mcp.prompt()
+def teach_move_rule(instruction: str) -> str:
+    """Use this when the user teaches a move rule, such as Rule A or Rule B."""
+    return (
+        "The user is teaching a mailbox move rule. Follow the instruction exactly and do not add conditions they did not give.\n\n"
+        f"{instruction}\n\n"
+        "Steps:\n"
+        "1. Restate the rule name, what mail it matches, and the destination folder. Ask if any of those is missing.\n"
+        "2. Call list_folders. If the destination folder does not exist, ask before creating it.\n"
+        "3. Call apply_move with dry_run true and show the matching messages already in the folder.\n"
+        "4. Call create_move_rule so mail that arrives later follows the same rule.\n"
+        "5. Move the existing matches only after the user confirms the preview.\n"
+        "6. Do not send mail. Save a draft if a reply is needed."
+    )
 
 
 def main() -> None:

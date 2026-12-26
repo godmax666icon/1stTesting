@@ -57,6 +57,10 @@ Keep the server local. Do not publish it on the network.
 
 ## Move rules
 
+Rule A and Rule B are not built in. Teach them to the agent in chat. The agent should restate the rule, preview matching mail, create the Outlook rule, and move mail that is already in the folder only after you confirm.
+
+The MCP prompt `teach_move_rule` gives the agent those steps. You can also just tell the agent the rule in plain language.
+
 `create_move_rule` writes a real Outlook rule. Example:
 
 ```text
