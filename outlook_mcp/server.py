@@ -337,9 +337,13 @@ def apply_move(
 
 
 @mcp.tool()
-def list_events(limit: int = 25) -> dict[str, Any]:
-    """List calendar events from the default calendar."""
-    return _run(get_backend().list_events, limit)
+def list_events(limit: int = 25, start: str | None = None, end: str | None = None) -> dict[str, Any]:
+    """List calendar events in a date range.
+
+    start and end accept YYYY-MM-DD or an ISO date-time. A date-only end includes that whole day.
+    If start is omitted, the range begins today. If end is omitted, the range covers the next 30 days.
+    """
+    return _run(get_backend().list_events, limit, start, end)
 
 
 @mcp.tool()

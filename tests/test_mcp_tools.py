@@ -16,6 +16,10 @@ def test_mcp_lists_mail_and_blocks_send() -> None:
             assert "create_move_rule" in names
             assert "apply_move" in names
             assert "create_event" in names
+            listed_tools = {tool.name: tool for tool in tools.tools}
+            event_props = listed_tools["list_events"].input_schema["properties"]
+            assert "start" in event_props
+            assert "end" in event_props
             assert "create_contact" in names
             assert "create_task" in names
 

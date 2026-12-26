@@ -9,7 +9,7 @@ The server must run on the Windows machine where Outlook Classic is installed an
 - Mail: list folders, search, read, draft, reply, forward, move, copy, delete, mark, and handle attachments
 - Move rules: create, enable, disable, and delete Outlook rules that move incoming mail
 - Apply a move: preview or move mail that is already in a folder
-- Calendar, contacts, and tasks
+- Calendar, contacts, and tasks. `list_events` defaults to today through the next 30 days. Pass `start` and `end` to choose another range.
 
 Sending is off by default. Replies and new messages are saved as drafts until you set `OUTLOOK_MCP_ALLOW_SEND=1`.
 

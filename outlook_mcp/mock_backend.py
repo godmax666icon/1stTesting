@@ -7,6 +7,7 @@ from copy import deepcopy
 from datetime import datetime, timezone
 from typing import Any
 
+from outlook_mcp.calendar_window import as_datetime, overlaps, resolve_window
 from outlook_mcp.config import Settings
 from outlook_mcp.errors import OutlookMcpError
 from outlook_mcp.matching import mail_matches, require_conditions
@@ -437,9 +438,24 @@ class MockBackend:
             "mails": moved,
         }
 
-    def list_events(self, limit: int = 25) -> dict[str, Any]:
-        items = list(self.events.values())[: max(1, min(limit, self.settings.max_list))]
-        return {"count": len(items), "events": items}
+    def list_events(self, limit: int = 25, start: str | None = None, end: str | None = None) -> dict[str, Any]:
+        window_start, window_end = resolve_window(start, end)
+        items = []
+        for event in self.events.values():
+            event_start = as_datetime(event.get("start"))
+            event_end = as_datetime(event.get("end")) or event_start
+            if event_start is None or event_end is None:
+                continue
+            if overlaps(event_start, event_end, window_start, window_end):
+                items.append(event)
+        items.sort(key=lambda event: event.get("start") or "")
+        items = items[: max(1, min(limit, self.settings.max_list))]
+        return {
+            "count": len(items),
+            "start": window_start.isoformat(timespec="minutes"),
+            "end": window_end.isoformat(timespec="minutes"),
+            "events": deepcopy(items),
+        }
 
     def get_event(self, event_id: str) -> dict[str, Any]:
         event = self.events.get(event_id)

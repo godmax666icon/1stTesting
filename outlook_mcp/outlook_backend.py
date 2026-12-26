@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
+from outlook_mcp.calendar_window import as_datetime, overlaps, resolve_window
 from outlook_mcp.com_worker import ComWorker
 from outlook_mcp.config import Settings
 from outlook_mcp.errors import OutlookMcpError
@@ -706,12 +707,27 @@ class OutlookBackend:
 
         return self._call(work)
 
-    def list_events(self, limit: int = 25) -> dict[str, Any]:
+    def list_events(self, limit: int = 25, start: str | None = None, end: str | None = None) -> dict[str, Any]:
         def work():
+            window_start, window_end = resolve_window(start, end)
             folder = self._folder("calendar")
             items = folder.Items
-            items.IncludeRecurrences = True
             items.Sort("[Start]")
+            items.IncludeRecurrences = True
+            # DASL avoids the locale-specific date format required by Jet Restrict.
+            query = (
+                "@SQL=(\"urn:schemas:calendar:dtstart\" < '"
+                + window_end.strftime("%Y-%m-%d %H:%M")
+                + "' AND \"urn:schemas:calendar:dtend\" > '"
+                + window_start.strftime("%Y-%m-%d %H:%M")
+                + "')"
+            )
+            try:
+                items = items.Restrict(query)
+            except Exception:
+                items = folder.Items
+                items.Sort("[Start]")
+                items.IncludeRecurrences = True
             events = []
             limit_n = max(1, min(limit, self.settings.max_list))
             for item in items:
@@ -720,6 +736,13 @@ class OutlookBackend:
                         continue
                 except Exception:
                     continue
+                event_start = as_datetime(getattr(item, "Start", None))
+                event_end = as_datetime(getattr(item, "End", None)) or event_start
+                if event_start is None or event_end is None:
+                    continue
+                if not overlaps(event_start, event_end, window_start, window_end):
+                    continue
+                status = int(getattr(item, "MeetingStatus", 0) or 0)
                 events.append(
                     {
                         "id": _text(item.EntryID),
@@ -727,11 +750,17 @@ class OutlookBackend:
                         "start": _iso(item.Start),
                         "end": _iso(item.End),
                         "location": _text(item.Location),
+                        "canceled": status in {5, 7},
                     }
                 )
                 if len(events) >= limit_n:
                     break
-            return {"count": len(events), "events": events}
+            return {
+                "count": len(events),
+                "start": window_start.isoformat(timespec="minutes"),
+                "end": window_end.isoformat(timespec="minutes"),
+                "events": events,
+            }
 
         return self._call(work)
 

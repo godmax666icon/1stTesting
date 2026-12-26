@@ -89,6 +89,21 @@ def test_attachment_path_cannot_escape_root(tmp_path: Path) -> None:
         resolve_under_root(tmp_path, str(tmp_path.parent / "outside.txt"))
 
 
+def test_list_events_skips_history_outside_the_requested_range(tmp_path: Path) -> None:
+    backend = make_backend(tmp_path)
+    backend.create_event("Old planning", "1982-04-01T09:00:00", "1982-04-01T10:00:00")
+    backend.create_event("Archive review", "2012-06-01T09:00:00", "2012-06-01T10:00:00")
+    current = backend.create_event("Current review", "2026-12-29T10:00:00", "2026-12-29T11:30:00", "Room 2")
+
+    listed = backend.list_events(limit=100, start="2026-12-26", end="2026-12-29")
+    subjects = [event["subject"] for event in listed["events"]]
+    assert subjects == ["Current review"]
+    assert listed["events"][0]["id"] == current["id"]
+
+    today = backend.list_events(limit=100, start="2026-12-26", end="2026-12-26")
+    assert today["count"] == 0
+
+
 def test_calendar_contact_and_task(tmp_path: Path) -> None:
     backend = make_backend(tmp_path)
     event = backend.create_event("Review", "2026-12-28T09:00:00", "2026-12-28T09:30:00", "Room 2")
