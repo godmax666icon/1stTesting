@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "outlook-classic": {
+      "command": "python",
+      "args": ["-m", "outlook_mcp"],
+      "cwd": "C:/path/to/1stTesting",
+      "env": {
+        "OUTLOOK_MCP_BACKEND": "outlook",
+        "OUTLOOK_MCP_ALLOW_SEND": "0",
+        "OUTLOOK_MCP_READ_ONLY": "0"
+      }
+    }
+  }
+}

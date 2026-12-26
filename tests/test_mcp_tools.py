@@ -1,0 +1,41 @@
+import asyncio
+
+from mcp import Client
+
+from outlook_mcp.server import mcp, reset_backend
+
+
+def test_mcp_lists_mail_and_blocks_send() -> None:
+    reset_backend()
+
+    async def run() -> None:
+        async with Client(mcp) as client:
+            tools = await client.list_tools()
+            names = {tool.name for tool in tools.tools}
+            assert "list_mails" in names
+            assert "create_move_rule" in names
+            assert "apply_move" in names
+            assert "create_event" in names
+            assert "create_contact" in names
+            assert "create_task" in names
+
+            listed = await client.call_tool("list_mails", {"folder": "inbox", "limit": 10})
+            assert listed.is_error is False
+            assert listed.structured_content["ok"] is True
+            assert listed.structured_content["count"] >= 1
+
+            blocked = await client.call_tool(
+                "send_mail",
+                {"to": "pat@example.com", "subject": "Hello", "body": "Hi"},
+            )
+            assert blocked.structured_content["ok"] is False
+            assert "OUTLOOK_MCP_ALLOW_SEND" in blocked.structured_content["error"]
+
+            draft = await client.call_tool(
+                "create_draft",
+                {"to": "pat@example.com", "subject": "Hello", "body": "Hi"},
+            )
+            assert draft.structured_content["ok"] is True
+            assert draft.structured_content["draft"] is True
+
+    asyncio.run(run())
